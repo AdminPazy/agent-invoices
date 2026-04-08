@@ -39,3 +39,6 @@ steps:
 images:
   - "europe-west1-docker.pkg.dev/$PROJECT_ID/agent-invoices/agent-invoices:$BUILD_ID"
   - "europe-west1-docker.pkg.dev/$PROJECT_ID/agent-invoices/agent-invoices:latest"
+
+options:
+  logging: CLOUD_LOGGING_ONLY

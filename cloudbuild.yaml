@@ -1,0 +1,41 @@
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "-t"
+      - "europe-west1-docker.pkg.dev/$PROJECT_ID/agent-invoices/agent-invoices:$BUILD_ID"
+      - "-t"
+      - "europe-west1-docker.pkg.dev/$PROJECT_ID/agent-invoices/agent-invoices:latest"
+      - "."
+
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "push"
+      - "--all-tags"
+      - "europe-west1-docker.pkg.dev/$PROJECT_ID/agent-invoices/agent-invoices"
+
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
+    entrypoint: gcloud
+    args:
+      - "run"
+      - "jobs"
+      - "deploy"
+      - "agent-invoices"
+      - "--image"
+      - "europe-west1-docker.pkg.dev/$PROJECT_ID/agent-invoices/agent-invoices:$BUILD_ID"
+      - "--region"
+      - "europe-west1"
+      - "--task-timeout"
+      - "3600"
+      - "--memory"
+      - "1Gi"
+      - "--service-account"
+      - "agent-invoices-sa@$PROJECT_ID.iam.gserviceaccount.com"
+      - "--set-env-vars"
+      - "GOOGLE_CLOUD_PROJECT=$PROJECT_ID,GOOGLE_CLOUD_REGION=europe-west1,GOOGLE_GENAI_USE_VERTEXAI=False,GOOGLE_APPLICATION_CREDENTIALS=/secrets/sa-key.json"
+      - "--set-secrets"
+      - "/secrets/sa-key.json=agent-invoices-sa-key:latest,/config/.env=agent-invoices-env:latest"
+
+images:
+  - "europe-west1-docker.pkg.dev/$PROJECT_ID/agent-invoices/agent-invoices:$BUILD_ID"
+  - "europe-west1-docker.pkg.dev/$PROJECT_ID/agent-invoices/agent-invoices:latest"

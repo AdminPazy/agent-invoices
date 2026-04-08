@@ -1,0 +1,3 @@
+[    5913ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/invoices?:0
+[    5913ms] [ERROR] Error fetching invoices: Error: Failed to fetch
+    at DashboardPage.useCallback[fetchInvoices] (webpack-internal:///(app-pages-browser)/./app/dashboard/page.tsx:31:36) @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/next-devtools/userspace/app/errors/intercept-console-error.js:56
